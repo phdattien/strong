@@ -30,7 +30,7 @@ Personal gym logger for one person on one iPhone. Installed from Safari via "Add
 
 Bottom tabs: **Home**, **History**, **Settings**.
 
-1. **Home** — big "Start workout", gym picker (defaults to last gym, can add a gym inline), recent sessions, backup reminder if no export in 14 days.
+1. **Home** — big "Start workout", gym picker (defaults to last gym, can add a gym inline), backup reminder if no export in 14 days. Below it, **past workouts at the selected gym** (the active workout's gym while one runs), newest first, each spelled out with every exercise and its sets (repeated identical sets collapsed, e.g. `22.5kg × 8 ×3`), a search that keeps only workouts containing a matching exercise and highlights it, and "Do this workout again". Each gym has its own color (chips, start button, cards).
 2. **Workout** — live logging:
    - Add exercise: type-ahead search over own exercises, most used at this gym first; "Create" if no match.
    - Set rows prefilled from the same set number last time at this gym; extra sets copy the previous set in this workout; new exercise starts empty.

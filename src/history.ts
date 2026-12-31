@@ -158,3 +158,28 @@ export function usageCount(exId: string, gymId: string | null, sessions: Session
 export function sortSessions(list: Session[]) {
   return [...list].sort((a, b) => a.date.localeCompare(b.date) || (a.startedAt ?? 0) - (b.startedAt ?? 0))
 }
+
+/** Consecutive identical sets collapsed, so "22.5kg × 8" four times reads as one entry with count 4. */
+export function groupSets(sets: WorkSet[]) {
+  const out: { set: WorkSet; count: number }[] = []
+  for (const set of sets) {
+    const prev = out.at(-1)
+    if (prev && fmtSet(prev.set) === fmtSet(set)) prev.count++
+    else out.push({ set, count: 1 })
+  }
+  return out
+}
+
+/** Sessions at a gym, newest first. A query keeps only sessions with an exercise whose name contains it; `hits` are those exercise ids. */
+export function gymLog(gymId: string, query: string, sessions: Session[], exercises: Exercise[]) {
+  const q = query.trim().toLowerCase()
+  const matching = new Set(q ? exercises.filter((e) => e.name.toLowerCase().includes(q)).map((e) => e.id) : [])
+  const out: { session: Session; hits: string[] }[] = []
+  for (let i = sessions.length - 1; i >= 0; i--) {
+    const session = sessions[i]
+    if (session.gymId !== gymId) continue
+    const hits = session.exercises.map((e) => e.exerciseId).filter((id) => matching.has(id))
+    if (!q || hits.length) out.push({ session, hits })
+  }
+  return out
+}

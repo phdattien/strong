@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'preact/hooks'
 import { fmtDate, fmtSet, isSided } from './format'
-import { countSets, lastPerformance, nextSet, otherGymHint, scopeGym, usageCount } from './history'
+import { countSets, groupSets, lastPerformance, nextSet, otherGymHint, scopeGym, usageCount } from './history'
 import { go } from './route'
 import { createExercise, exerciseById, exercises, gymName, gyms, meta, sessions } from './store'
 import type { Exercise, Session, SessionExercise, SetType, WorkSet } from './types'
@@ -183,6 +183,40 @@ export function ExercisePicker(props: { gymId: string; sessions: Session[]; onPi
   )
 }
 
+const GYM_COLORS = 6
+
+/** Sets `--gym` to the gym's color, picked by its position in the gym list. */
+export function gymStyle(gymId: string) {
+  const i = Math.max(0, gyms.value.findIndex((g) => g.id === gymId))
+  return { '--gym': `var(--gym-${i % GYM_COLORS})` }
+}
+
+/** A past session spelled out: every exercise with its sets, so you can see what to do today. */
+export function LogCard(props: { session: Session; hits: string[]; onRepeat?: () => void }) {
+  const s = props.session
+  return (
+    <section class="card log-card" style={gymStyle(s.gymId)}>
+      <button class="log-head" onClick={() => go(`/session/${s.id}`)}>
+        <strong>{fmtDate(s.date)}{s.dateEstimated ? ' ~' : ''}</strong>
+        <span class="muted small">{countSets(s)} sets</span>
+      </button>
+      <ul class="log-ex">
+        {s.exercises.map((e, i) => (
+          <li key={i} class={props.hits.includes(e.exerciseId) ? 'hit' : ''}>
+            <span class="log-name">{exerciseById(e.exerciseId)?.name ?? '?'}</span>
+            <span class="log-sets">
+              {groupSets(e.sets).map(({ set, count }, j) => (
+                <span key={j} class="set-pill">{fmtSet(set)}{count > 1 && <b>×{count}</b>}</span>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
+      {props.onRepeat && <button class="btn block log-repeat" onClick={props.onRepeat}>Do this workout again</button>}
+    </section>
+  )
+}
+
 export function SessionCard(props: { session: Session }) {
   const s = props.session
   const names = s.exercises.map((e) => exerciseById(e.exerciseId)?.name ?? '?')
@@ -192,7 +226,7 @@ export function SessionCard(props: { session: Session }) {
         <strong>{fmtDate(s.date)}{s.dateEstimated ? ' ~' : ''}</strong>
         <span class="muted small">{countSets(s)} sets</span>
       </div>
-      <div class="muted small">{gymName(s.gymId)}</div>
+      <div class="gym-tag small" style={gymStyle(s.gymId)}>{gymName(s.gymId)}</div>
       <div class="session-ex">{names.join(' · ')}</div>
     </button>
   )

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import seed from '../data/history.json'
 import { fmtSet } from './format'
-import { findRecords, otherGymHint, prefill, scopeGym, series } from './history'
+import { findRecords, groupSets, gymLog, otherGymHint, prefill, scopeGym, series } from './history'
 import { normalize } from './backup'
 import type { BackupData, Session } from './types'
 
@@ -66,5 +66,26 @@ describe('records', () => {
 describe('series', () => {
   it('charts the heaviest set per session at one gym', () => {
     expect(series(ex('Incline bench'), 'ladvi', all).map((p) => p.value)).toEqual([22.5, 22.5, 25])
+  })
+})
+
+describe('gym log', () => {
+  it('lists one gym newest first', () => {
+    const log = gymLog('padera', '', all, data.exercises)
+    expect(log.map((l) => l.session.date)).toEqual(['2026-12-24', '2026-12-22'])
+  })
+  it('keeps only sessions with a matching exercise and marks it', () => {
+    const log = gymLog('george', 'kevin', all, data.exercises)
+    expect(log.length).toBeGreaterThan(0)
+    for (const { hits } of log) expect(hits.length).toBeGreaterThan(0)
+    expect(log.some((l) => l.session.date === '2026-11-30')).toBe(true)
+  })
+})
+
+describe('groupSets', () => {
+  it('collapses consecutive identical sets', () => {
+    const s = (weight: number, reps: number) => ({ type: 'reps' as const, weight, reps })
+    const groups = groupSets([s(20, 8), s(22.5, 8), s(22.5, 8), s(22.5, 8), s(20, 8)])
+    expect(groups.map((g) => [fmtSet(g.set), g.count])).toEqual([['20kg × 8', 1], ['22.5kg × 8', 3], ['20kg × 8', 1]])
   })
 })
