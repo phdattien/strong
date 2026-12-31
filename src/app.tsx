@@ -1,16 +1,16 @@
 import { route, go } from './route'
 import { active, ready } from './store'
-import { Dialogs } from './ui'
+import { Dialogs, Icon, type IconName } from './ui'
 import { ExerciseScreen } from './screens/Exercise'
 import { History, SessionScreen } from './screens/History'
 import { Home } from './screens/Home'
 import { Settings } from './screens/Settings'
 import { Workout } from './screens/Workout'
 
-const TABS = [
-  { name: '', label: 'Home', icon: '🏋️' },
-  { name: 'history', label: 'History', icon: '📅' },
-  { name: 'settings', label: 'Settings', icon: '⚙️' },
+const TABS: { name: string; label: string; icon: IconName }[] = [
+  { name: '', label: 'Home', icon: 'home' },
+  { name: 'history', label: 'History', icon: 'history' },
+  { name: 'settings', label: 'Settings', icon: 'settings' },
 ]
 
 export function App() {
@@ -33,7 +33,7 @@ export function App() {
         <nav class="tabs">
           {TABS.map((t) => (
             <button key={t.name} class={tab === t.name ? 'on' : ''} onClick={() => go(`/${t.name}`)}>
-              <span class="tab-icon">{t.name === '' && active.value ? '⏱️' : t.icon}</span>
+              <Icon class="tab-icon" name={t.name === '' && active.value ? 'timer' : t.icon} />
               {t.label}
             </button>
           ))}

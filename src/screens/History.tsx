@@ -5,7 +5,7 @@ import { blankSet, findRecords } from '../history'
 import { go } from '../route'
 import { active, deleteSession, exercises, gyms, saveSession, sessions, startWorkout } from '../store'
 import type { Session } from '../types'
-import { alertDialog, chooseDialog, confirmDialog } from '../ui'
+import { Icon, alertDialog, chooseDialog, confirmDialog } from '../ui'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
@@ -54,7 +54,7 @@ export function SessionScreen(props: { id: string }) {
   return (
     <main class="page">
       <header class="top">
-        <button class="icon-btn" onClick={() => history.back()} aria-label="Back">‹</button>
+        <button class="icon-btn" onClick={() => history.back()} aria-label="Back"><Icon name="back" /></button>
         <div class="top-title"><strong>Session</strong></div>
         <button class="btn primary" onClick={repeat}>Repeat</button>
       </header>

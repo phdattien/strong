@@ -1,11 +1,12 @@
 import { openDB } from 'idb'
 import type { Exercise, Gym, Session } from './types'
 
-type Store = 'gyms' | 'exercises' | 'sessions'
+const STORES = ['gyms', 'exercises', 'sessions'] as const
+type Store = (typeof STORES)[number]
 
 const dbp = openDB('strong', 1, {
   upgrade(db) {
-    for (const name of ['gyms', 'exercises', 'sessions']) db.createObjectStore(name, { keyPath: 'id' })
+    for (const name of STORES) db.createObjectStore(name, { keyPath: 'id' })
     db.createObjectStore('meta')
   },
 })
@@ -21,19 +22,11 @@ export async function setMeta(key: string, value: unknown) {
   else await db.put('meta', value, key)
 }
 
-export async function putMany(store: Store, values: (Gym | Exercise | Session)[]) {
-  const tx = (await dbp).transaction(store, 'readwrite')
-  await Promise.all([...values.map((v) => tx.store.put(v)), tx.done])
-}
-
 export async function replaceAll(data: { gyms: Gym[]; exercises: Exercise[]; sessions: Session[] }) {
-  const db = await dbp
-  const tx = db.transaction(['gyms', 'exercises', 'sessions'], 'readwrite')
-  const ops: Promise<unknown>[] = []
-  for (const store of ['gyms', 'exercises', 'sessions'] as const) {
+  const tx = (await dbp).transaction(STORES, 'readwrite')
+  const ops = STORES.flatMap((store) => {
     const os = tx.objectStore(store)
-    ops.push(os.clear())
-    for (const v of data[store]) ops.push(os.put(v))
-  }
+    return [os.clear(), ...data[store].map((v) => os.put(v))]
+  })
   await Promise.all([...ops, tx.done])
 }

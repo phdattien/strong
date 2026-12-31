@@ -1,7 +1,7 @@
 import { signal } from '@preact/signals'
 import { useState } from 'preact/hooks'
-import { SessionCard } from '../components'
-import { fmtDuration } from '../format'
+import { SessionCard, WeekTracker } from '../components'
+import { fmtDuration, todayISO } from '../format'
 import { go } from '../route'
 import { type FinishSummary, active, addGym, gymName, gyms, meta, sessions, startWorkout } from '../store'
 import { Sheet, promptDialog, useNow } from '../ui'
@@ -33,7 +33,7 @@ export function Home() {
       )}
       {a ? (
         <section class="card hero">
-          <div class="muted">Workout in progress · {gymName(a.gymId)}</div>
+          <div class="muted live">Workout in progress · {gymName(a.gymId)}</div>
           <div class="big">{fmtDuration(now - (a.startedAt ?? now))}</div>
           <button class="btn primary xl block" onClick={() => go('/workout')}>Continue workout</button>
         </section>
@@ -58,6 +58,7 @@ export function Home() {
           </button>
         </section>
       )}
+      <WeekTracker today={todayISO(new Date(now))} />
       <h2>Recent</h2>
       {recent.map((s) => <SessionCard key={s.id} session={s} />)}
       {summary && (

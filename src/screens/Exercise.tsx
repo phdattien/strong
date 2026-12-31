@@ -1,9 +1,9 @@
 import { useState } from 'preact/hooks'
 import { fmtDate, fmtNum, fmtSeconds, fmtSet, fmtWeight } from '../format'
-import { lastPerformance, metricOf, recordsFor, series, setReps, setsOf, topSet } from '../history'
+import { atGym, lastPerformance, metricOf, recordsFor, series, setReps, setsOf, topSet } from '../history'
 import { go } from '../route'
 import { exerciseById, gymName, gyms, meta, sessions } from '../store'
-import { Chart } from '../ui'
+import { Chart, Icon } from '../ui'
 
 export function ExerciseScreen(props: { id: string }) {
   const ex = exerciseById(props.id)
@@ -22,7 +22,7 @@ export function ExerciseScreen(props: { id: string }) {
     return null
   }
 
-  const scoped = all.filter((s) => (!gymId || s.gymId === gymId) && setsOf(s, ex.id).length)
+  const scoped = all.filter((s) => atGym(s, gymId) && setsOf(s, ex.id).length)
   const fmtValue = (v: number) => (metric === 'weight' ? fmtWeight(v) : metric === 'seconds' ? fmtSeconds(v) : `${v} reps`)
   const r = recordsFor(ex.id, gymId, all)
   const allSets = scoped.flatMap((s) => setsOf(s, ex.id))
@@ -30,7 +30,7 @@ export function ExerciseScreen(props: { id: string }) {
   return (
     <main class="page">
       <header class="top">
-        <button class="icon-btn" onClick={() => history.back()} aria-label="Back">‹</button>
+        <button class="icon-btn" onClick={() => history.back()} aria-label="Back"><Icon name="back" /></button>
         <div class="top-title"><strong>{ex.name}</strong></div>
         <span />
       </header>

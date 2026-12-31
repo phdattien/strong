@@ -3,8 +3,13 @@ import { fmtClock, fmtDate, todayISO } from '../format'
 import { usageCount } from '../history'
 import { go } from '../route'
 import {
+  adjustRest,
+  adjustWeeklyGoal,
+  GOAL_MAX,
+  GOAL_MIN,
   deleteExercise,
   deleteGym,
+  exerciseById,
   exercises,
   exportBackup,
   gymUsage,
@@ -13,12 +18,11 @@ import {
   meta,
   mergeExercise,
   renameGym,
-  saveMeta,
   sessions,
   updateExercise,
 } from '../store'
 import type { Exercise, Gym } from '../types'
-import { Sheet, alertDialog, chooseDialog, confirmDialog, promptDialog } from '../ui'
+import { Sheet, Stepper, alertDialog, chooseDialog, confirmDialog, promptDialog } from '../ui'
 
 function ExerciseSheet(props: { ex: Exercise; onClose: () => void }) {
   const { ex } = props
@@ -34,7 +38,7 @@ function ExerciseSheet(props: { ex: Exercise; onClose: () => void }) {
       options: exercises.value.filter((e) => e.id !== ex.id).map((e) => ({ label: e.name, value: e.id })),
     })
     if (!into) return
-    const target = exercises.value.find((e) => e.id === into)!
+    const target = exerciseById(into)!
     if (await confirmDialog({ title: `Merge into ${target.name}?`, message: `${ex.name} disappears and its ${used} session(s) become ${target.name}.`, ok: 'Merge' })) {
       await mergeExercise(ex.id, into)
       props.onClose()
@@ -80,7 +84,8 @@ async function gymActions(g: Gym) {
 }
 
 export function Settings() {
-  const [ex, setEx] = useState<Exercise | null>(null)
+  const [exId, setExId] = useState<string | null>(null)
+  const ex = exId ? exerciseById(exId) : undefined
   const fileRef = useRef<HTMLInputElement>(null)
   const m = meta.value
 
@@ -120,11 +125,21 @@ export function Settings() {
       </section>
 
       <h2>Rest timer</h2>
-      <section class="card rest-setting">
-        <button class="btn" onClick={() => saveMeta({ restSeconds: Math.max(15, m.restSeconds - 15) })}>−15s</button>
-        <strong>{fmtClock(m.restSeconds * 1000)}</strong>
-        <button class="btn" onClick={() => saveMeta({ restSeconds: m.restSeconds + 15 })}>+15s</button>
-      </section>
+      <Stepper dec="−15s" inc="+15s" onDec={() => adjustRest(-15)} onInc={() => adjustRest(15)}>
+        {fmtClock(m.restSeconds * 1000)}
+      </Stepper>
+
+      <h2>Weekly goal</h2>
+      <Stepper
+        dec="−1"
+        inc="+1"
+        onDec={() => adjustWeeklyGoal(-1)}
+        onInc={() => adjustWeeklyGoal(1)}
+        decDisabled={m.weeklyGoal <= GOAL_MIN}
+        incDisabled={m.weeklyGoal >= GOAL_MAX}
+      >
+        {m.weeklyGoal}× / week
+      </Stepper>
 
       <h2>Gyms</h2>
       <section class="card list">
@@ -139,13 +154,13 @@ export function Settings() {
       <h2>Exercises</h2>
       <section class="card list">
         {exercises.value.map((e) => (
-          <button key={e.id} class="list-row" onClick={() => setEx(e)}>
+          <button key={e.id} class="list-row" onClick={() => setExId(e.id)}>
             <span>{e.name}</span>
             <span class="muted small">{usageCount(e.id, null, sessions.value)}×{e.defaultType === 'time' ? ' · timed' : ''}</span>
           </button>
         ))}
       </section>
-      {ex && <ExerciseSheet ex={exercises.value.find((e) => e.id === ex.id) ?? ex} onClose={() => setEx(null)} />}
+      {ex && <ExerciseSheet ex={ex} onClose={() => setExId(null)} />}
     </main>
   )
 }

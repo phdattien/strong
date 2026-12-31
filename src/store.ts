@@ -3,7 +3,7 @@ import seed from '../data/history.json'
 import * as db from './db'
 import { todayISO } from './format'
 import { normalize } from './backup'
-import { findRecords, prefill, sortSessions } from './history'
+import { countSets, findRecords, prefill, sortSessions } from './history'
 import type { ActiveWorkout, BackupData, Exercise, Gym, Session } from './types'
 
 export interface Meta {
@@ -11,14 +11,18 @@ export interface Meta {
   lastBackupAt?: number
   lastGymId?: string
   restSeconds: number
+  /** workouts per week to aim for */
+  weeklyGoal: number
 }
+
+const DEFAULT_META: Meta = { restSeconds: 120, weeklyGoal: 4 }
 
 export const ready = signal(false)
 export const gyms = signal<Gym[]>([])
 export const exercises = signal<Exercise[]>([])
 export const sessions = signal<Session[]>([])
 export const active = signal<ActiveWorkout | null>(null)
-export const meta = signal<Meta>({ restSeconds: 120 })
+export const meta = signal<Meta>(DEFAULT_META)
 
 const uid = () => crypto.randomUUID()
 const byName = <T extends { name: string }>(list: T[]) => [...list].sort((a, b) => a.name.localeCompare(b.name))
@@ -31,13 +35,13 @@ async function load() {
 }
 
 export async function init() {
-  let m = await db.getMeta<Meta>('meta')
+  let m = await db.getMeta<Partial<Meta>>('meta')
   if (!m?.seededAt) {
     await db.replaceAll(normalize(seed as BackupData))
-    m = { restSeconds: 120, ...m, seededAt: Date.now() }
+    m = { ...m, seededAt: Date.now() }
     await db.setMeta('meta', m)
   }
-  meta.value = m
+  meta.value = { ...DEFAULT_META, ...m }
   await load()
   ready.value = true
   navigator.storage?.persist?.()
@@ -47,6 +51,13 @@ export async function saveMeta(patch: Partial<Meta>) {
   meta.value = { ...meta.value, ...patch }
   await db.setMeta('meta', meta.value)
 }
+
+/** Changes the default rest time, never below 15s. */
+export const adjustRest = (deltaSeconds: number) => saveMeta({ restSeconds: Math.max(15, meta.value.restSeconds + deltaSeconds) })
+
+export const GOAL_MIN = 1
+export const GOAL_MAX = 7
+export const adjustWeeklyGoal = (delta: number) => saveMeta({ weeklyGoal: Math.min(GOAL_MAX, Math.max(GOAL_MIN, meta.value.weeklyGoal + delta)) })
 
 // Gyms
 
@@ -116,14 +127,17 @@ export async function mergeExercise(fromId: string, intoId: string) {
     }
     return { ...s, exercises: out }
   })
-  await db.del('exercises', fromId)
-  exercises.value = exercises.value.filter((e) => e.id !== fromId)
+  await removeExercise(fromId)
 }
 
 export async function deleteExercise(id: string) {
   await rewriteSessions((s) =>
     s.exercises.some((e) => e.exerciseId === id) ? { ...s, exercises: s.exercises.filter((e) => e.exerciseId !== id) } : s,
   )
+  await removeExercise(id)
+}
+
+async function removeExercise(id: string) {
   await db.del('exercises', id)
   exercises.value = exercises.value.filter((e) => e.id !== id)
 }
@@ -144,7 +158,6 @@ export function updateActive(fn: (a: ActiveWorkout) => void) {
 
 export async function startWorkout(gymId: string, exerciseIds: string[] = []) {
   await saveMeta({ lastGymId: gymId })
-  const all = sessions.value
   await setActive({
     id: uid(),
     date: todayISO(),
@@ -152,14 +165,12 @@ export async function startWorkout(gymId: string, exerciseIds: string[] = []) {
     startedAt: Date.now(),
     exercises: exerciseIds.flatMap((id) => {
       const ex = exerciseById(id)
-      return ex ? [{ exerciseId: id, sets: prefill(ex, gymId, all) }] : []
+      return ex ? [{ exerciseId: id, sets: prefill(ex, gymId, sessions.value) }] : []
     }),
   })
 }
 
-export async function discardWorkout() {
-  await setActive(null)
-}
+export const discardWorkout = () => setActive(null)
 
 export interface FinishSummary {
   session: Session
@@ -176,16 +187,17 @@ export async function finishWorkout(): Promise<FinishSummary | null> {
     .map((e) => ({ exerciseId: e.exerciseId, sets: e.sets.filter((s) => s.done).map(({ done: _, ...s }) => s) }))
     .filter((e) => e.sets.length)
   if (!exercisesDone.length) return null
-  const { restEndsAt: _, ...rest } = a
-  const session: Session = { ...rest, endedAt: Date.now(), exercises: exercisesDone }
+  const { restEndsAt: _, restTotalMs: __, ...rest } = a
+  const endedAt = Date.now()
+  const session: Session = { ...rest, endedAt, exercises: exercisesDone }
   const records = findRecords(session, sessions.value, exercises.value, false).size
   await db.put('sessions', session)
   sessions.value = sortSessions([...sessions.value, session])
   await setActive(null)
   return {
     session,
-    durationMs: session.endedAt! - (session.startedAt ?? session.endedAt!),
-    setCount: exercisesDone.reduce((n, e) => n + e.sets.length, 0),
+    durationMs: endedAt - (session.startedAt ?? endedAt),
+    setCount: countSets(session),
     records,
   }
 }

@@ -32,6 +32,8 @@ export interface Session {
 
 export interface ActiveWorkout extends Session {
   restEndsAt?: number
+  /** length of the running rest, so the bar shows progress after ±15s */
+  restTotalMs?: number
 }
 
 export interface Gym {
