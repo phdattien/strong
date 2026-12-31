@@ -1,0 +1,165 @@
+import { fmtSet } from './format'
+import type { Exercise, Gym, Session, SetType, WorkSet } from './types'
+
+// All functions expect `sessions` sorted oldest first.
+
+export function setReps(s: WorkSet): number | null {
+  if (s.repsRight != null && s.repsLeft != null) return Math.min(s.repsRight, s.repsLeft)
+  return s.reps ?? s.repsRight ?? s.repsLeft ?? null
+}
+
+export function setsOf(session: Session, exId: string): WorkSet[] {
+  return session.exercises.filter((e) => e.exerciseId === exId).flatMap((e) => e.sets)
+}
+
+export function isWeighted(exId: string, sessions: Session[]) {
+  return sessions.some((s) => setsOf(s, exId).some((set) => set.weight != null && set.weight > 0))
+}
+
+/** The gym that comparisons are limited to, or null when they span all gyms (bodyweight and time exercises). */
+export function scopeGym(ex: Exercise, gymId: string, sessions: Session[]): string | null {
+  if (ex.defaultType === 'time') return null
+  return isWeighted(ex.id, sessions) ? gymId : null
+}
+
+export function lastPerformance(exId: string, gymId: string | null, sessions: Session[]) {
+  for (let i = sessions.length - 1; i >= 0; i--) {
+    const session = sessions[i]
+    if (gymId && session.gymId !== gymId) continue
+    const sets = setsOf(session, exId)
+    if (sets.length) return { session, sets }
+  }
+  return null
+}
+
+export function blankSet(type: SetType): WorkSet {
+  return type === 'time' ? { type, weight: null, seconds: null, done: false } : { type, weight: null, reps: null, done: false }
+}
+
+/** Planned sets for an exercise added to a workout: a copy of last time (at this gym when weighted). */
+export function prefill(ex: Exercise, gymId: string, sessions: Session[]): WorkSet[] {
+  const last = lastPerformance(ex.id, scopeGym(ex, gymId, sessions), sessions)
+  if (!last) return [blankSet(ex.defaultType)]
+  return last.sets.map((s) => ({ ...s, done: false }))
+}
+
+export function nextSet(current: WorkSet[], ex: Exercise): WorkSet {
+  const prev = current.at(-1)
+  return prev ? { ...prev, done: false } : blankSet(ex.defaultType)
+}
+
+export function topSet(sets: WorkSet[]): WorkSet {
+  return sets.reduce((best, s) => {
+    if (s.type === 'time') return (s.seconds ?? 0) > (best.seconds ?? 0) ? s : best
+    const w = s.weight ?? -Infinity
+    const bw = best.weight ?? -Infinity
+    if (w !== bw) return w > bw ? s : best
+    return (setReps(s) ?? 0) > (setReps(best) ?? 0) ? s : best
+  })
+}
+
+/** "Last at Padera: 40kg × 6" when a weighted exercise was never done at this gym. */
+export function otherGymHint(ex: Exercise, gymId: string, sessions: Session[], gyms: Gym[]): string | null {
+  if (scopeGym(ex, gymId, sessions) === null) return null
+  if (lastPerformance(ex.id, gymId, sessions)) return null
+  const last = lastPerformance(ex.id, null, sessions)
+  if (!last) return null
+  const gym = gyms.find((g) => g.id === last.session.gymId)?.name ?? 'another gym'
+  return `Last at ${gym}: ${fmtSet(topSet(last.sets))}`
+}
+
+export interface Records {
+  maxWeight: number | null
+  repsAtWeight: Map<number, number>
+  maxBodyweightReps: number | null
+  maxSeconds: number | null
+}
+
+const emptyRecords = (): Records => ({ maxWeight: null, repsAtWeight: new Map(), maxBodyweightReps: null, maxSeconds: null })
+const max = (a: number | null, b: number) => (a == null ? b : Math.max(a, b))
+
+export function addToRecords(r: Records, set: WorkSet) {
+  if (set.type === 'time') {
+    if (set.seconds != null) r.maxSeconds = max(r.maxSeconds, set.seconds)
+    return
+  }
+  const reps = setReps(set)
+  if (set.weight != null) {
+    r.maxWeight = max(r.maxWeight, set.weight)
+    if (reps != null) r.repsAtWeight.set(set.weight, max(r.repsAtWeight.get(set.weight) ?? null, reps))
+  } else if (reps != null) {
+    r.maxBodyweightReps = max(r.maxBodyweightReps, reps)
+  }
+}
+
+/** A set is a record only when it beats something already logged — first attempts don't count. */
+export function isRecord(r: Records, set: WorkSet) {
+  if (set.type === 'time') return set.seconds != null && r.maxSeconds != null && set.seconds > r.maxSeconds
+  const reps = setReps(set)
+  if (set.weight != null) {
+    if (r.maxWeight == null) return false
+    if (set.weight > 0 && set.weight > r.maxWeight) return true
+    const best = r.repsAtWeight.get(set.weight)
+    return best != null && reps != null && reps > best
+  }
+  return reps != null && r.maxBodyweightReps != null && reps > r.maxBodyweightReps
+}
+
+export function recordsFor(exId: string, gymId: string | null, sessions: Session[]): Records {
+  const r = emptyRecords()
+  for (const s of sessions) {
+    if (gymId && s.gymId !== gymId) continue
+    for (const set of setsOf(s, exId)) addToRecords(r, set)
+  }
+  return r
+}
+
+/** Keys "exerciseIndex:setIndex" of sets in `session` that beat `prior` sessions and earlier sets of the same session. */
+export function findRecords(session: Session, prior: Session[], exercises: Exercise[], onlyDone: boolean): Set<string> {
+  const out = new Set<string>()
+  const cache = new Map<string, Records>()
+  const all = [...prior, session]
+  session.exercises.forEach((entry, ei) => {
+    const ex = exercises.find((e) => e.id === entry.exerciseId)
+    if (!ex) return
+    let r = cache.get(ex.id)
+    if (!r) {
+      r = recordsFor(ex.id, scopeGym(ex, session.gymId, all), prior)
+      cache.set(ex.id, r)
+    }
+    entry.sets.forEach((set, si) => {
+      if (onlyDone && !set.done) return
+      if (isRecord(r, set)) out.add(`${ei}:${si}`)
+      addToRecords(r, set)
+    })
+  })
+  return out
+}
+
+export type Metric = 'weight' | 'reps' | 'seconds'
+
+export function metricOf(ex: Exercise, sessions: Session[]): Metric {
+  if (ex.defaultType === 'time') return 'seconds'
+  return isWeighted(ex.id, sessions) ? 'weight' : 'reps'
+}
+
+export function series(ex: Exercise, gymId: string | null, sessions: Session[]) {
+  const metric = metricOf(ex, sessions)
+  const points: { date: string; value: number }[] = []
+  for (const s of sessions) {
+    if (gymId && s.gymId !== gymId) continue
+    const values = setsOf(s, ex.id)
+      .map((set) => (metric === 'seconds' ? set.seconds : metric === 'weight' ? set.weight : set.weight == null ? setReps(set) : null))
+      .filter((v): v is number => v != null)
+    if (values.length) points.push({ date: s.date, value: Math.max(...values) })
+  }
+  return points
+}
+
+export function usageCount(exId: string, gymId: string | null, sessions: Session[]) {
+  return sessions.filter((s) => (!gymId || s.gymId === gymId) && s.exercises.some((e) => e.exerciseId === exId)).length
+}
+
+export function sortSessions(list: Session[]) {
+  return [...list].sort((a, b) => a.date.localeCompare(b.date) || (a.startedAt ?? 0) - (b.startedAt ?? 0))
+}

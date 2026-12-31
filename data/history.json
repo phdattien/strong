@@ -1,0 +1,1838 @@
+{
+  "version": 1,
+  "unit": "kg",
+  "gyms": [
+    {
+      "id": "george",
+      "name": "George Fitness"
+    },
+    {
+      "id": "ladvi",
+      "name": "Form Factory Ladví"
+    },
+    {
+      "id": "padera",
+      "name": "Padera"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "band-hold",
+      "name": "Band hold"
+    },
+    {
+      "id": "barbell-back-squat",
+      "name": "Barbell back squat"
+    },
+    {
+      "id": "barbell-flat-bench",
+      "name": "Barbell flat bench"
+    },
+    {
+      "id": "box-jump",
+      "name": "Box jump"
+    },
+    {
+      "id": "cable-crunches",
+      "name": "Cable crunches"
+    },
+    {
+      "id": "cable-side-delts",
+      "name": "Cable side delts"
+    },
+    {
+      "id": "couch-stretch",
+      "name": "Couch stretch"
+    },
+    {
+      "id": "dips",
+      "name": "Dips"
+    },
+    {
+      "id": "dumbbell-biceps-curl",
+      "name": "Dumbbell biceps curl"
+    },
+    {
+      "id": "dumbbell-row",
+      "name": "Dumbbell row"
+    },
+    {
+      "id": "farmer-carries",
+      "name": "Farmer carries"
+    },
+    {
+      "id": "front-hyperextension",
+      "name": "Front hyperextension"
+    },
+    {
+      "id": "goblet-squat",
+      "name": "Goblet squat"
+    },
+    {
+      "id": "hip-abduction",
+      "name": "Hip abduction"
+    },
+    {
+      "id": "incline-bench",
+      "name": "Incline bench"
+    },
+    {
+      "id": "incline-biceps",
+      "name": "Incline biceps"
+    },
+    {
+      "id": "kevin",
+      "name": "Kevin"
+    },
+    {
+      "id": "knee-over-heel",
+      "name": "Knee over heel"
+    },
+    {
+      "id": "lat-pulldown",
+      "name": "Lat pulldown"
+    },
+    {
+      "id": "machine-biceps",
+      "name": "Machine biceps"
+    },
+    {
+      "id": "pull-ups",
+      "name": "Pull-ups"
+    },
+    {
+      "id": "push-up-back",
+      "name": "Push up back"
+    },
+    {
+      "id": "reverse-dumbbell-shoulder",
+      "name": "Reverse dumbbell shoulder"
+    },
+    {
+      "id": "reverse-kevin",
+      "name": "Reverse Kevin"
+    },
+    {
+      "id": "shoulder-press",
+      "name": "Shoulder press"
+    },
+    {
+      "id": "side-delts",
+      "name": "Side delts"
+    },
+    {
+      "id": "some-weird-back",
+      "name": "Some weird back"
+    },
+    {
+      "id": "split-squat",
+      "name": "Split squat"
+    },
+    {
+      "id": "split-squat-hold",
+      "name": "Split squat hold"
+    },
+    {
+      "id": "standing-biceps-curls",
+      "name": "Standing biceps curls"
+    },
+    {
+      "id": "sumo-squat",
+      "name": "Sumo squat"
+    },
+    {
+      "id": "trap-bar",
+      "name": "Trap bar"
+    },
+    {
+      "id": "triceps-extension",
+      "name": "Triceps extension"
+    },
+    {
+      "id": "walking-lunges",
+      "name": "Walking lunges"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "2026-11-30-george",
+      "date": "2026-11-30",
+      "gymId": "george",
+      "dateEstimated": true,
+      "exercises": [
+        {
+          "exerciseId": "pull-ups",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": null
+            }
+          ]
+        },
+        {
+          "exerciseId": "shoulder-press",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 20
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 30
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 30
+            },
+            {
+              "type": "reps",
+              "reps": 5,
+              "weight": 30
+            }
+          ]
+        },
+        {
+          "exerciseId": "machine-biceps",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 22.5
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 22.5
+            }
+          ]
+        },
+        {
+          "exerciseId": "dips",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 9,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": null
+            }
+          ]
+        },
+        {
+          "exerciseId": "kevin",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 25
+            },
+            {
+              "type": "reps",
+              "reps": 7,
+              "weight": 30
+            },
+            {
+              "type": "reps",
+              "reps": 5,
+              "weight": 30
+            },
+            {
+              "type": "reps",
+              "reps": 4,
+              "weight": 30
+            }
+          ]
+        },
+        {
+          "exerciseId": "side-delts",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 5
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 5
+            },
+            {
+              "type": "reps",
+              "reps": 9,
+              "weight": 5
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 5
+            }
+          ]
+        },
+        {
+          "exerciseId": "farmer-carries",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 40
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02-george",
+      "date": "2026-12-02",
+      "gymId": "george",
+      "dateEstimated": true,
+      "exercises": [
+        {
+          "exerciseId": "incline-bench",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 15
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 20
+            },
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": 22.5
+            },
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": 22.5
+            }
+          ]
+        },
+        {
+          "exerciseId": "lat-pulldown",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 40
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 45
+            },
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": 50
+            },
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": 50
+            }
+          ]
+        },
+        {
+          "exerciseId": "shoulder-press",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": 35
+            },
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": 35
+            },
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": 35
+            },
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": 35
+            }
+          ]
+        },
+        {
+          "exerciseId": "hip-abduction",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 33.75
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 40
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 40
+            }
+          ]
+        },
+        {
+          "exerciseId": "barbell-flat-bench",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 40
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 50
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 50
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 50
+            }
+          ]
+        },
+        {
+          "exerciseId": "side-delts",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 6
+            },
+            {
+              "type": "reps",
+              "reps": 9,
+              "weight": 6
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "exerciseId": "pull-ups",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 4,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 5,
+              "weight": null
+            }
+          ]
+        },
+        {
+          "exerciseId": "standing-biceps-curls",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 12,
+              "weight": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-04-george",
+      "date": "2026-12-04",
+      "gymId": "george",
+      "dateEstimated": true,
+      "exercises": [
+        {
+          "exerciseId": "incline-bench",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 17.5
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 22.5
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 22.5
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 22.5
+            }
+          ]
+        },
+        {
+          "exerciseId": "lat-pulldown",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 42
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 49
+            }
+          ]
+        },
+        {
+          "exerciseId": "pull-ups",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 4,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 4,
+              "weight": null
+            }
+          ]
+        },
+        {
+          "exerciseId": "side-delts",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 5
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 5
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 5
+            }
+          ]
+        },
+        {
+          "exerciseId": "goblet-squat",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "exerciseId": "sumo-squat",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 12,
+              "weight": 20
+            },
+            {
+              "type": "reps",
+              "reps": 12,
+              "weight": 20
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 25
+            }
+          ]
+        },
+        {
+          "exerciseId": "walking-lunges",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 20,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 20,
+              "weight": 20
+            },
+            {
+              "type": "reps",
+              "reps": 20,
+              "weight": 20
+            }
+          ]
+        },
+        {
+          "exerciseId": "dips",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 9,
+              "weight": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-george",
+      "date": "2026-12-07",
+      "gymId": "george",
+      "exercises": [
+        {
+          "exerciseId": "split-squat",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 16
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 16
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 16
+            }
+          ]
+        },
+        {
+          "exerciseId": "shoulder-press",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": 40
+            },
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": 40
+            },
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": 40
+            }
+          ]
+        },
+        {
+          "exerciseId": "incline-bench",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 20
+            }
+          ]
+        },
+        {
+          "exerciseId": "kevin",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 30
+            },
+            {
+              "type": "reps",
+              "reps": 7,
+              "weight": 35
+            },
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": 35
+            }
+          ]
+        },
+        {
+          "exerciseId": "reverse-kevin",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 12,
+              "weight": 10
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 12.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-ladvi",
+      "date": "2026-12-09",
+      "gymId": "ladvi",
+      "exercises": [
+        {
+          "exerciseId": "barbell-back-squat",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 40
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 40
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 40
+            }
+          ]
+        },
+        {
+          "exerciseId": "incline-bench",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 22.5
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 22.5
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 22.5
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 22.5
+            }
+          ]
+        },
+        {
+          "exerciseId": "side-delts",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 6
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 6
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 6
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-ladvi",
+      "date": "2026-12-11",
+      "gymId": "ladvi",
+      "exercises": [
+        {
+          "exerciseId": "sumo-squat",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 28
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 28
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 28
+            }
+          ]
+        },
+        {
+          "exerciseId": "pull-ups",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 5,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 4,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 5,
+              "weight": null
+            }
+          ]
+        },
+        {
+          "exerciseId": "walking-lunges",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 20,
+              "weight": 25
+            },
+            {
+              "type": "reps",
+              "reps": 20,
+              "weight": 25
+            },
+            {
+              "type": "reps",
+              "reps": 20,
+              "weight": 25
+            }
+          ]
+        },
+        {
+          "exerciseId": "triceps-extension",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 14,
+              "weight": 15
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-14-ladvi",
+      "date": "2026-12-14",
+      "gymId": "ladvi",
+      "exercises": [
+        {
+          "exerciseId": "split-squat",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 20
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 20
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 20
+            }
+          ]
+        },
+        {
+          "exerciseId": "kevin",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 10
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 10
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 10
+            }
+          ]
+        },
+        {
+          "exerciseId": "some-weird-back",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": null
+            }
+          ]
+        },
+        {
+          "exerciseId": "incline-biceps",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 5
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 7.5
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 7.5
+            }
+          ]
+        },
+        {
+          "exerciseId": "reverse-dumbbell-shoulder",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 12,
+              "weight": 7.5
+            },
+            {
+              "type": "reps",
+              "reps": 16,
+              "weight": 7.5
+            },
+            {
+              "type": "reps",
+              "reps": 12,
+              "weight": 7.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17-george",
+      "date": "2026-12-17",
+      "gymId": "george",
+      "exercises": [
+        {
+          "exerciseId": "sumo-squat",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 28
+            },
+            {
+              "type": "reps",
+              "reps": 18,
+              "weight": 28
+            },
+            {
+              "type": "reps",
+              "reps": 15,
+              "weight": 28
+            }
+          ]
+        },
+        {
+          "exerciseId": "pull-ups",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 5,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 5,
+              "weight": null
+            }
+          ]
+        },
+        {
+          "exerciseId": "dips",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 7,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 7,
+              "weight": null
+            }
+          ]
+        },
+        {
+          "exerciseId": "walking-lunges",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 20,
+              "weight": 25
+            },
+            {
+              "type": "reps",
+              "reps": 20,
+              "weight": 25
+            },
+            {
+              "type": "reps",
+              "reps": 20,
+              "weight": 25
+            }
+          ]
+        },
+        {
+          "exerciseId": "shoulder-press",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 4,
+              "weight": 40
+            },
+            {
+              "type": "reps",
+              "reps": 4,
+              "weight": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19-ladvi",
+      "date": "2026-12-19",
+      "gymId": "ladvi",
+      "exercises": [
+        {
+          "exerciseId": "barbell-back-squat",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 50
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 50
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 50
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 50
+            }
+          ]
+        },
+        {
+          "exerciseId": "incline-bench",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 22.5
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 22.5
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 22.5
+            }
+          ]
+        },
+        {
+          "exerciseId": "dumbbell-row",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 17.5
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 17.5
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 17.5
+            }
+          ]
+        },
+        {
+          "exerciseId": "side-delts",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 6
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 6
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-20-ladvi",
+      "date": "2026-12-20",
+      "gymId": "ladvi",
+      "exercises": [
+        {
+          "exerciseId": "knee-over-heel",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": null,
+              "weight": 12
+            },
+            {
+              "type": "reps",
+              "reps": null,
+              "weight": 12
+            }
+          ]
+        },
+        {
+          "exerciseId": "couch-stretch",
+          "sets": [
+            {
+              "type": "time",
+              "seconds": 180,
+              "weight": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-padera",
+      "date": "2026-12-22",
+      "gymId": "padera",
+      "exercises": [
+        {
+          "exerciseId": "split-squat",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 11,
+              "weight": 24
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 24
+            },
+            {
+              "type": "reps",
+              "repsRight": 7,
+              "repsLeft": 8,
+              "weight": 24
+            }
+          ]
+        },
+        {
+          "exerciseId": "incline-biceps",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 10
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 10
+            },
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": 10
+            }
+          ]
+        },
+        {
+          "exerciseId": "reverse-dumbbell-shoulder",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 12,
+              "weight": 7.5
+            },
+            {
+              "type": "reps",
+              "reps": 16,
+              "weight": 7.5
+            },
+            {
+              "type": "reps",
+              "reps": 12,
+              "weight": 7.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-padera",
+      "date": "2026-12-24",
+      "gymId": "padera",
+      "exercises": [
+        {
+          "exerciseId": "sumo-squat",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 35
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 35
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 35
+            }
+          ]
+        },
+        {
+          "exerciseId": "pull-ups",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 4,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 3,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 4,
+              "weight": -20
+            }
+          ]
+        },
+        {
+          "exerciseId": "dips",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": null
+            }
+          ]
+        },
+        {
+          "exerciseId": "walking-lunges",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 20,
+              "weight": 32
+            },
+            {
+              "type": "reps",
+              "reps": 20,
+              "weight": 35
+            },
+            {
+              "type": "reps",
+              "reps": 16,
+              "weight": 35
+            }
+          ]
+        },
+        {
+          "exerciseId": "shoulder-press",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": 40
+            },
+            {
+              "type": "reps",
+              "reps": 5,
+              "weight": 40
+            },
+            {
+              "type": "reps",
+              "reps": 4,
+              "weight": 40
+            }
+          ]
+        },
+        {
+          "exerciseId": "kevin",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 7,
+              "weight": 41
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 41
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 41
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-ladvi",
+      "date": "2026-12-27",
+      "gymId": "ladvi",
+      "exercises": [
+        {
+          "exerciseId": "barbell-back-squat",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 50
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 50
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 50
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 50
+            }
+          ]
+        },
+        {
+          "exerciseId": "incline-bench",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 22.5
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 25
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 25
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 25
+            }
+          ]
+        },
+        {
+          "exerciseId": "side-delts",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 6
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 6
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 6
+            }
+          ]
+        },
+        {
+          "exerciseId": "push-up-back",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 12,
+              "weight": 15
+            },
+            {
+              "type": "reps",
+              "reps": 12,
+              "weight": 15
+            },
+            {
+              "type": "reps",
+              "reps": 12,
+              "weight": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-george",
+      "date": "2026-12-29",
+      "gymId": "george",
+      "exercises": [
+        {
+          "exerciseId": "kevin",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 12,
+              "weight": 35
+            },
+            {
+              "type": "reps",
+              "reps": 7,
+              "weight": 40
+            },
+            {
+              "type": "reps",
+              "reps": 7,
+              "weight": 40
+            }
+          ]
+        },
+        {
+          "exerciseId": "reverse-kevin",
+          "sets": [
+            {
+              "type": "reps",
+              "repsRight": 13,
+              "repsLeft": 12,
+              "weight": 12.5
+            },
+            {
+              "type": "reps",
+              "repsRight": 9,
+              "repsLeft": 8,
+              "weight": 12.5
+            }
+          ]
+        },
+        {
+          "exerciseId": "split-squat",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 12,
+              "weight": 25
+            },
+            {
+              "type": "reps",
+              "repsRight": 11,
+              "repsLeft": 12,
+              "weight": 25
+            },
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": 25,
+              "note": "fast"
+            }
+          ]
+        },
+        {
+          "exerciseId": "dumbbell-biceps-curl",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 7,
+              "weight": 10
+            },
+            {
+              "type": "reps",
+              "reps": 7,
+              "weight": 10
+            },
+            {
+              "type": "reps",
+              "reps": 7,
+              "weight": 10
+            }
+          ]
+        },
+        {
+          "exerciseId": "front-hyperextension",
+          "sets": [
+            {
+              "type": "time",
+              "seconds": 60,
+              "weight": null
+            }
+          ]
+        },
+        {
+          "exerciseId": "band-hold",
+          "sets": [
+            {
+              "type": "time",
+              "seconds": 20,
+              "weight": null,
+              "note": "purple"
+            },
+            {
+              "type": "time",
+              "seconds": 20,
+              "weight": null,
+              "note": "purple"
+            },
+            {
+              "type": "time",
+              "seconds": 20,
+              "weight": null,
+              "note": "purple"
+            }
+          ]
+        },
+        {
+          "exerciseId": "split-squat-hold",
+          "sets": [
+            {
+              "type": "time",
+              "seconds": 20,
+              "weight": null
+            },
+            {
+              "type": "time",
+              "seconds": 20,
+              "weight": null
+            },
+            {
+              "type": "time",
+              "seconds": 20,
+              "weight": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-ladvi",
+      "date": "2026-12-30",
+      "gymId": "ladvi",
+      "exercises": [
+        {
+          "exerciseId": "front-hyperextension",
+          "sets": [
+            {
+              "type": "time",
+              "seconds": 60,
+              "weight": null
+            },
+            {
+              "type": "time",
+              "seconds": 60,
+              "weight": null,
+              "note": "side"
+            }
+          ]
+        },
+        {
+          "exerciseId": "trap-bar",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 40
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 40
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 40
+            },
+            {
+              "type": "reps",
+              "reps": 10,
+              "weight": 40
+            }
+          ]
+        },
+        {
+          "exerciseId": "box-jump",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 4,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 4,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 4,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 4,
+              "weight": null
+            }
+          ]
+        },
+        {
+          "exerciseId": "pull-ups",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": null
+            },
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": null
+            }
+          ]
+        },
+        {
+          "exerciseId": "dips",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 6,
+              "weight": null
+            }
+          ]
+        },
+        {
+          "exerciseId": "triceps-extension",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 12,
+              "weight": 15
+            },
+            {
+              "type": "reps",
+              "reps": 12,
+              "weight": 15
+            }
+          ]
+        },
+        {
+          "exerciseId": "cable-side-delts",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 14,
+              "weight": 2.5
+            },
+            {
+              "type": "reps",
+              "reps": 7,
+              "weight": 5
+            },
+            {
+              "type": "reps",
+              "reps": 3,
+              "weight": 2.5
+            },
+            {
+              "type": "reps",
+              "reps": 8,
+              "weight": 5
+            }
+          ]
+        },
+        {
+          "exerciseId": "cable-crunches",
+          "sets": [
+            {
+              "type": "reps",
+              "reps": 12,
+              "weight": 30
+            },
+            {
+              "type": "reps",
+              "reps": 12,
+              "weight": 30
+            },
+            {
+              "type": "reps",
+              "reps": 9,
+              "weight": 30
+            }
+          ]
+        },
+        {
+          "exerciseId": "band-hold",
+          "sets": [
+            {
+              "type": "time",
+              "seconds": 20,
+              "weight": null,
+              "note": "green"
+            },
+            {
+              "type": "time",
+              "seconds": 20,
+              "weight": null,
+              "note": "green"
+            },
+            {
+              "type": "time",
+              "seconds": 20,
+              "weight": null,
+              "note": "green"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
